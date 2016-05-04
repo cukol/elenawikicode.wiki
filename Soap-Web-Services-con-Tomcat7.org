@@ -1,0 +1,38 @@
+En este ejemplo vamos a crear un WebService SOAP con Tomcat 7.<br>
+Nos basamos en https://examples.javacodegeeks.com/enterprise-java/jws/jax-ws-web-services-on-tomcat/<br>
+## Preparar Apache Tomcat
+Ir a http://jax-ws.java.net/ y bajarse la librería JAX-WS RI. Al descomprimir hay muchas cosas, las necesarias son:
+* * * * * * * * * gmbal-api-only.jar
+* jaxb-impl.jar
+* jaxws-api.jar
+* jaxws-rt.jar
+* management-api.jar
+* policy.jar
+* stax-ex.jar
+* streambuffer.jar
+Hay que ponerlas en ${TOMCAT-HOME}/lib. A mi con estas no me valía, así que las he puesto todas.
+Proyecto Eclipse
+Crear un Dynamic Web Project con Eclipse <br>
+El Webservice tendrá:
+* Objetos Request y Response (entradas y salidas del WebService)
+* WebService Endpoint Interfaz
+* Implementación de la interfaz
+* Clases y objetos de acceso a base de datos (capa de persistencia)
+* Servlet en web.xml
+Objetos Request y Response
+El objeto Request se anota para que el WS sepa qué entradas tiene, y qué nombre:
+`"@XmlType(name = "SetSocioRequest",
+propOrder = {"idClienteHub", "parametrosLista", "ignoreNulls"})
+@XmlAccessorType(XmlAccessType.FIELD)
+public class SetSocioRequest {
+	
+	@XmlElement(name="id_cliente_hub",required=true,nillable=false )
+	private Long idClienteHub;
+	
+	@XmlElementWrapper(name = "parametros_lista", required = true, nillable = false)
+    @XmlElement(name="parametros",required=true,nillable=false )
+    private List<SocioParametroVO> parametrosLista;
+	
+	@XmlElement(name="ignore_nulls",required=false, nillable=true)
+	private Boolean ignoreNulls;"""
+`
